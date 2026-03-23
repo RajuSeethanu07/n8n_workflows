@@ -1,0 +1,231 @@
+{
+  "name": "send workflow",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -592,
+        -96
+      ],
+      "id": "c4d847d0-a50a-451b-a230-1e7aff09f485",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "bb6208c6-7ca7-4909-acb9-75e4ed36b497",
+              "name": "Name",
+              "value": "Pavan",
+              "type": "string"
+            },
+            {
+              "id": "ee71a979-9797-4e96-a485-bf47253750a2",
+              "name": "Phone",
+              "value": "whatsapp:+919505417781",
+              "type": "string"
+            },
+            {
+              "id": "ac9e1212-43bd-474e-bf1a-303e8b9e4d0c",
+              "name": "Role",
+              "value": "AI/ML",
+              "type": "string"
+            },
+            {
+              "id": "cf236b7e-5338-4aca-bd08-e189b2a95d99",
+              "name": "Link",
+              "value": "https://demo-link.com/process",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -368,
+        -96
+      ],
+      "id": "fd9f5a32-34d8-410d-9016-fb1411a872fe",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.twilio.com/2010-04-01/Accounts/YOUR_TWILIO_SID/Messages.json",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "sendBody": true,
+        "contentType": "form-urlencoded",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "To",
+              "value": "={{$json.Phone}}"
+            },
+            {
+              "name": "From",
+              "value": "whatsapp:+14155238886"
+            },
+            {
+              "name": "Body",
+              "value": "=Hi {{$json.Name}},\n\nWe are pleased to inform you that you have been shortlisted for the {{$json.Role}} role. 🎉\n\nKindly proceed with the next steps by using the link below:\n{{$json.Link}}\n\nIf you need any assistance, please feel free to reply to this message.\n\nBest regards,  \nRecruitment Team"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        96,
+        -96
+      ],
+      "id": "2d636ea5-394a-4234-8f7d-72d59b29f3bb",
+      "name": "HTTP Request",
+      "credentials": {
+        "httpBasicAuth": {
+          "id": "7a9E9JERpmFRgG7k",
+          "name": "Twilio Auth"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1s-n0HdEw6mFPHDWoA4zOBjx8-22g3st6bjbH6zQF7oI",
+          "mode": "list",
+          "cachedResultName": "Candidate Data",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1s-n0HdEw6mFPHDWoA4zOBjx8-22g3st6bjbH6zQF7oI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1s-n0HdEw6mFPHDWoA4zOBjx8-22g3st6bjbH6zQF7oI/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "={{ $json.Name }}",
+            "Phone": "={{ $json.Phone }}",
+            "Role": "={{ $json.Role }}",
+            "Link": "={{ $json.Link }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Role",
+              "displayName": "Role",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Link",
+              "displayName": "Link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -160,
+        -96
+      ],
+      "id": "30ecc775-09bd-477a-9241-7af725bdf640",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "cwN7PQQmcxCcoGWN",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "2422c90e-7820-4943-bf7b-16e2dba9d58a",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "dbd2bf6867a4e54b82b77c643e5dbf067198402c057f34f0c52fdd6f4c01c842"
+  },
+  "id": "01BXGyqc1Nww4QAW",
+  "tags": []
+}
